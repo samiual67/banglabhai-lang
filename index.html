@@ -5,7 +5,7 @@
 <div class="hero">
 <img src="assets/bangla_Bhai.jpeg" alt="BanglaBhai">
 <h1>BANGLABHAI LANG</h1>
-<p>Banglish keyword er toy programming language, JavaScript e lekha</p>
+<p>Banglish keyword er toy programming language </p>
 <a class="btn" href="#playground">Playground</a>
 <a class="btn alt" href="https://github.com/samiual67/banglabhai-lang">View Source</a>
 </div>
@@ -22,31 +22,31 @@ shesh bhai</textarea><br><br>
 <button onclick="go()">Run</button>
 <pre id="out"></pre>
 
-<h2>Documentation</h2>
+<h2>Syntax</h2>
 <div class="grid">
-<div class="card"><h3>General</h3><p><code>shuru bhai</code> program er shuru, <code>shesh bhai</code> shesh.</p>
+<div class="card"><h3>General</h3><p><code>shuru bhai</code> = program er shuru (start), <code>shesh bhai</code> = program er shesh (end).</p>
 <pre>shuru bhai
   // code ekhane
 shesh bhai</pre></div>
-<div class="card"><h3>Variables</h3><p><code>bhai eta holo</code> diye variable.</p>
+<div class="card"><h3>Variables</h3><p><code>bhai eta holo</code> = "bhai eta holo", mane notun variable banano (declare).</p>
 <pre>shuru bhai
   bhai eta holo a = 10;
   bhai eta holo b = "dui";
   a = a + 1;
   a *= 2;
 shesh bhai</pre></div>
-<div class="card"><h3>Types</h3><p>Number, string, <code>thik</code>, <code>vul</code>, <code>faka</code>.</p>
+<div class="card"><h3>Types</h3><p>Number, string, <code>thik</code> = true, <code>vul</code> = false, <code>faka</code> = null (kichu na).</p>
 <pre>shuru bhai
   bhai eta holo a = 10 + (15*20);
   bhai eta holo b = thik;
   bhai eta holo c = vul;
   bhai eta holo d = faka;
 shesh bhai</pre></div>
-<div class="card"><h3>Print</h3><p><code>dekha bhai</code> diye print.</p>
+<div class="card"><h3>Print</h3><p><code>dekha bhai</code> = "dekhao", mane screen e print kora.</p>
 <pre>shuru bhai
   dekha bhai "Hello", 5, thik;
 shesh bhai</pre></div>
-<div class="card"><h3>Conditionals</h3><p><code>jodi bhai</code>, <code>othoba bhai</code>, <code>nahoy bhai</code>.</p>
+<div class="card"><h3>Conditionals</h3><p><code>jodi bhai</code> = if, <code>othoba bhai</code> = else if, <code>nahoy bhai</code> = else.</p>
 <pre>shuru bhai
   bhai eta holo a = 10;
   jodi bhai (a &lt; 5) {
@@ -57,7 +57,7 @@ shesh bhai</pre></div>
     dekha bhai "boro";
   }
 shesh bhai</pre></div>
-<div class="card"><h3>Loops</h3><p><code>jotokkhon bhai</code>, <code>thamo bhai</code> (break), <code>porerta dekh bhai</code> (continue).</p>
+<div class="card"><h3>Loops</h3><p><code>jotokkhon bhai</code> = while (jotokkhon shorto thik, toto khon cholbe), <code>thamo bhai</code> = break (thamo, mane thamo), <code>porerta dekh bhai</code> = continue (porerta dekh, mane ei bar skip).</p>
 <pre>shuru bhai
   bhai eta holo a = 0;
   jotokkhon bhai (a &lt; 10) {
@@ -85,5 +85,22 @@ function go() {
   console.log = old;
   document.getElementById("out").textContent = out.join("\n");
 }
+</script>
+<script>
+const items = document.querySelectorAll("h2, .card, #code");
+items.forEach(el => el.classList.add("reveal"));
+const io = new IntersectionObserver((entries) => {
+  let n = 0;
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = (n++ * 180) + "ms";
+      e.target.classList.add("show");
+    } else {
+      e.target.style.transitionDelay = "0ms";
+      e.target.classList.remove("show");
+    }
+  });
+}, { threshold: 0.15 });
+items.forEach(el => io.observe(el));
 </script>
 </body></html>
