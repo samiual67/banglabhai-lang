@@ -1,12 +1,16 @@
 function parse(tokens) {
   let p = 0;
   const peek = () => tokens[p];
+  const fail = (msg, at) => {
+    const t = at || tokens[p] || tokens[tokens.length - 1];
+    throw new Error("line " + (t ? t.line : 1) + ": " + msg);
+  };
   const next = () => tokens[p++];
   const isKw = (v) => peek() && peek().type === "KEYWORD" && peek().value === v;
   const isOp = (v) => peek() && peek().type === "OP" && peek().value === v;
-  const expectKw = (v) => { if (!isKw(v)) throw new Error(v + " lagbe"); next(); };
+  const expectKw = (v) => { if (!isKw(v)) fail(v + " lagbe"); next(); };
   const expectOp = (v) => {
-    if (!isOp(v)) throw new Error(v + " lagbe, pawa gelo: " + (peek() ? peek().value : "kichu na"));
+    if (!isOp(v)) fail(v + " lagbe, pawa gelo: " + (peek() ? peek().value : "kichu na"));
     next();
   };
 
@@ -27,11 +31,18 @@ function parse(tokens) {
   }
 
   function statement() {
+    const line = peek() && peek().line;
+    const n = stmt();
+    n.line = line;
+    return n;
+  }
+
+  function stmt() {
     if (isOp("{")) return block();
     if (isKw("bhai eta holo")) {
       next();
       const t = next();
-      if (!t || t.type !== "IDENT") throw new Error("Variable er nam lagbe");
+      if (!t || t.type !== "IDENT") fail("Variable er nam lagbe");
       let init = null;
       if (isOp("=")) { next(); init = expr(); }
       expectOp(";");
@@ -101,7 +112,7 @@ function parse(tokens) {
 
   function primary() {
     const t = next();
-    if (!t) throw new Error("Expression ashha korechilam, kintu code shesh");
+    if (!t) fail("Expression ashha korechilam, kintu code shesh", tokens[tokens.length - 1]);
     if (t.type === "NUMBER" || t.type === "STRING" || t.type === "BOOL" || t.type === "NULL") return { type: "Literal", value: t.value };
     if (t.type === "IDENT") return { type: "Ident", name: t.value };
     if (t.type === "OP" && t.value === "(") {
@@ -109,7 +120,7 @@ function parse(tokens) {
       expectOp(")");
       return e;
     }
-    throw new Error("Ashha korini: " + t.value);
+    fail("Ashha korini: " + t.value, t);
   }
 
   return program();

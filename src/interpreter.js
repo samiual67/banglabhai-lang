@@ -78,6 +78,18 @@ function calc(op, a, b) {
 }
 
 function exec(node, scope) {
+  try {
+    return execNode(node, scope);
+  } catch (e) {
+    if (e instanceof Error && node.line && !e.marked) {
+      e.message = "line " + node.line + ": " + e.message;
+      e.marked = true;
+    }
+    throw e;
+  }
+}
+
+function execNode(node, scope) {
   switch (node.type) {
     case "Program":
       for (const s of node.body) exec(s, scope);

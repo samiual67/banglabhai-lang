@@ -1,18 +1,16 @@
 {
-    "name":  "banglabhai-lang",
-    "version":  "1.0.0",
-    "description":  "",
-    "main":  "src/index.js",
-    "scripts":  {
-                    "test":  "echo \"Error: no test specified\" \u0026\u0026 exit 1"
-                },
-    "keywords":  [
-
-                 ],
-    "author":  "",
-    "license":  "ISC",
-    "type":  "commonjs",
-    "bin":  {
-                "banglabhai":  "src/index.js"
-            }
+  "name": "banglabhai-lang",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node tests/run.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bin": {
+    "banglabhai": "src/index.js"
+  }
 }
